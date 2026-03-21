@@ -1,90 +1,162 @@
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:sans-serif;
+/* ===== Reset & Base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', system-ui, Arial, sans-serif;
 }
 
-body{
-display:flex;
-justify-content:center;
-align-items:center;
-height:100vh;
-transition:background 0.8s ease;
-color:white;
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  transition: background 0.8s ease;
+  background: linear-gradient(135deg,#4facfe,#00f2fe);
+  color: white;
 }
 
-.container{
-width:420px;
-text-align:center;
+/* ===== Main Container ===== */
+.container {
+  width: 420px;
+  padding: 25px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  text-align: center;
+  transition: all 0.3s ease;
 }
 
-.search{
-display:flex;
-margin:20px 0;
+/* ===== Title & Subtitle ===== */
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
 }
 
-.search input{
-flex:1;
-padding:10px;
-border:none;
-border-radius:8px 0 0 8px;
-outline:none;
+.subtitle {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-bottom: 20px;
 }
 
-.search button{
-padding:10px 15px;
-border:none;
-background:#222;
-color:white;
-border-radius:0 8px 8px 0;
-cursor:pointer;
+/* ===== Search Bar ===== */
+.search {
+  display: flex;
+  margin-bottom: 20px;
 }
 
-.bento-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:15px;
+.search input {
+  flex: 1;
+  padding: 12px 15px;
+  border: none;
+  border-radius: 10px 0 0 10px;
+  outline: none;
+  font-size: 14px;
+  background: rgba(255,255,255,0.2);
+  color: white;
 }
 
-.box{
-background:rgba(255,255,255,0.15);
-backdrop-filter:blur(10px);
-padding:20px;
-border-radius:15px;
+.search input::placeholder {
+  color: rgba(255,255,255,0.7);
 }
 
-.main{
-grid-column:span 2;
+.search button {
+  padding: 12px 18px;
+  border: none;
+  background: #222;
+  color: white;
+  border-radius: 0 10px 10px 0;
+  cursor: pointer;
+  transition: background 0.3s ease;
 }
 
-#temperature{
-font-size:40px;
-font-weight:bold;
+.search button:hover {
+  background: #444;
 }
 
-/* Weather backgrounds */
-
-.sunny{
-background:linear-gradient(135deg,#f6d365,#fda085);
+/* ===== Bento Grid ===== */
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 10px;
 }
 
-.cloudy{
-background:linear-gradient(135deg,#bdc3c7,#2c3e50);
+/* ===== Cards ===== */
+.box {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 15px;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.5s ease;
 }
 
-.rain{
-background:linear-gradient(135deg,#4b79a1,#283e51);
+.box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 35px rgba(0,0,0,0.25);
 }
 
-.storm{
-background:linear-gradient(135deg,#232526,#414345);
+.main {
+  grid-column: span 2;
+  min-height: 140px;
 }
 
-.snow{
-background:linear-gradient(135deg,#e6dada,#274046);
+#temperature {
+  font-size: 42px;
+  font-weight: bold;
+  margin-top: 5px;
 }
 
-.night{
-background:linear-gradient(135deg,#141e30,#243b55);
+.placeholder {
+  opacity: 0.7;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ===== Weather Backgrounds ===== */
+.sunny {
+  background: linear-gradient(135deg,#f6d365,#eb643f);
+}
+
+.cloudy {
+  background: linear-gradient(135deg,#bdc3c7,#2c3e50);
+}
+
+.rain {
+  background: linear-gradient(135deg,#4b79a1,#283e51);
+}
+
+.storm {
+  background: linear-gradient(135deg,#232526,#414345);
+}
+
+.snow {
+  background: linear-gradient(135deg,#e6dada,#274046);
+}
+
+.night {
+  background: linear-gradient(135deg,#141e30,#243b55);
+}
+
+/* ===== Font Awesome Icons Styling ===== */
+.weather-icon {
+  font-size: 36px;
+  margin-bottom: 8px;
+  color: white;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.weather-icon:hover {
+  transform: scale(1.2);
+  color: #ffd700;
 }

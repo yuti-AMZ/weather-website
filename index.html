@@ -1,53 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Modern Weather App</title>
+<title> Weather App</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 </head>
+<body class="sunny">
+  <div class="container">
+    <div class="title">Weather App</div>
+    <div class="subtitle">Check your city’s weather</div>
 
-<body>
+    <div class="search">
+      <input type="text" id="city-input" placeholder="Enter city name">
+      <button id="search-btn"><i class="fas fa-magnifying-glass"></i></button>
+    </div>
 
-<div class="container">
-
-<h1>Weather App</h1>
-
-<div class="search">
-<input type="text" id="city" placeholder="Search city">
-<button id="searchBtn">Search</button>
-</div>
-
-<div class="bento-grid">
-
-<div class="box main">
-<h2 id="cityName"></h2>
-<img id="icon">
-<p id="temperature"></p>
-<p id="description"></p>
-</div>
-
-<div class="box">
-<h3>Humidity</h3>
-<p id="humidity"></p>
-</div>
-
-<div class="box">
-<h3>Wind</h3>
-<p id="wind"></p>
-</div>
-
-<div class="box">
-<h3>Feels Like</h3>
-<p id="feels"></p>
-</div>
-
-</div>
-
-</div>
+    <div class="bento-grid">
+      <div class="box main" id="weather-box">
+        <i class="weather-icon fas fa-sun"></i>
+        <div id="temperature">--°C</div>
+        <div id="weather-description">Type a city</div>
+      </div>
+      <div class="box" id="humidity-box">
+        <i class="fas fa-tint"></i>
+        <div id="humidity">--%</div>
+        <div>Humidity</div>
+      </div>
+      <div class="box" id="wind-box">
+        <i class="fas fa-wind"></i>
+        <div id="wind-speed">-- km/h</div>
+        <div>Wind Speed</div>
+      </div>
+      <div class="box" id="feels-box">
+        <i class="fas fa-cloud-sun-rain"></i>
+        <div id="feels-like">--°C</div>
+        <div>Feels Like</div>
+      </div>
+    </div>
+  </div>
 
 <script src="script.js"></script>
-
 </body>
 </html>
